@@ -37,6 +37,8 @@ Dieses Dokument führt alle relevanten Komponenten, Dienste, Ports und Integrati
 | Meross MSS315 (Waschmaschine) | Einzelsteckdose mit Energiemessung | TLS/MQTT lokal + HTTP | WLAN | HA `meross_lan` (Steuerung) + `meross2mqtt` (Metriken) |
 | Meross MSS315 (Trockner) | Einzelsteckdose mit Energiemessung | TLS/MQTT lokal + HTTP | WLAN | HA `meross_lan` (Steuerung) + `meross2mqtt` (Metriken) |
 | FRITZ!Smart Energy 250 | Stromsensor (Stromzähler) | DECT-ULE → FritzBox AHA-API | LAN | `fritz2mqtt` |
+| Moes ZHT-NV-GA | Heizkörperthermostat | Zigbee | Zigbee-Mesh via SLZB-06MU (LAN) | `zigbee2mqtt` (ADR-022) |
+| SLZB-06MU | Zigbee-Koordinator (Silabs EFR32, ember) | Zigbee, Socket :6638 | LAN/Ethernet | `zigbee2mqtt` (ADR-022) |
 | Skoda Enyaq | Elektrofahrzeug | mySkoda Cloud API | Internet | `skoda2mqtt` (ADR-016) |
 | Blink Outdoor 4 (2x) + Sync Module 2 | Kamera-System | Blink Cloud API | WLAN + Internet | Home Assistant Blink-Integration |
 | Amazon Echo Dot (2x), Echo Show (1x) | Sprach-/Audio-Geräte | Alexa API | WLAN + Internet | `alexa_media_player` in HA |
@@ -72,6 +74,7 @@ Zuordnung der Meross-Steckdosen:
 | meross2mqtt | custom (meross2homie) | Intern | - | ja (devices.json) | meross |
 | ecowitt2mqtt | `bachya/ecowitt2mqtt` | Intern | 4004/tcp (listener) | optional | weather |
 | skoda2mqtt | custom Python Bridge | Intern | - | nein | ev |
+| zigbee2mqtt | `ghcr.io/koenkk/zigbee2mqtt` | Intern (Frontend nur LAN) | 8080/tcp | ja (`data/zigbee2mqtt`) | zigbee |
 | Telegraf | `telegraf` | Intern | - | optional | meross |
 | WeeWX | `felddy/weewx` | Intern + ausgehend ins Internet | pluginabhängig | ja | weather |
 | InfluxDB 2.x | `influxdb:2` | Intern | 8086/tcp | ja | – (immer) |
@@ -110,6 +113,7 @@ Diese Werte werden vor Umsetzung mit Realwerten ersetzt:
 - `SUNGROW_IP=<...>`
 - `NOVELAN_IP=<...>`
 - `VALLOX_IP=<...>`
+- `SLZB_IP=<...>`
 - `ECOWITT_PUSH_TARGET=http://192.168.178.163:4004`
 - `MQTT_USERNAME=<...>`
 - `MQTT_PASSWORD=<...>`

@@ -271,3 +271,18 @@ Dieses Dokument hält die zentralen Entscheidungen für Lares mit kurzer Begrün
 7. Test: Workflow *Release Please* in der Actions-Ansicht prüfen; nach einem `feat:`/`fix:`-Merge auf `main` erscheint der Release-PR.
 
 Bei Ablauf oder Verdacht auf Kompromittierung: neues Token erzeugen und das Secret ersetzen. Ohne gültiges Token schlägt der Workflow fehl oder löst den Image-Build nicht aus.
+
+## ADR-022: Zigbee über zigbee2mqtt und SLZB-06MU
+
+- Status: Angenommen
+- Kontext: Der Moes ZHT-NV-GA (Zigbee-Heizkörperthermostat) soll lokal eingebunden werden; Zigbee-Geräte sind bisher nicht im Einsatz.
+- Entscheidung: `zigbee2mqtt` läuft auf dem NAS (Profil `zigbee`) und spricht den Koordinator SLZB-06MU per LAN-Socket (`tcp://<SLZB_IP>:6638`, Adapter `ember`) an. Die Geräte erscheinen unter `zigbee2mqtt/<name>` im Mosquitto; MQTT Discovery für Home Assistant ist aktiviert.
+- Begründung:
+  - Konform zu ADR-003 (MQTT als Bus) und ADR-014 (Integrationsdienste auf dem NAS); keine Cloud, kein USB-Passthrough.
+  - Der Koordinator kann per LAN günstig platziert werden (Funkreichweite), unabhängig vom NAS-Standort.
+  - Off-the-shelf-Image, kein eigener Code.
+- Einschränkungen:
+  - Das Frontend (8080) hat keine Authentifizierung und ist nur im LAN erreichbar, nicht öffentlich (ADR-007).
+  - `data/zigbee2mqtt` enthält den Netzwerkschlüssel; ein Verlust erzwingt neues Anlernen aller Geräte. Verzeichnis sichern.
+  - Der Zigbee-Kanal (25) muss zu den WLAN-Kanälen passen; ein Wechsel erfordert Neuanlernen.
+  - Die Steuerung des Thermostats erfolgt über Home Assistant per MQTT Discovery; der Pi benötigt Zugriff auf den NAS-Broker.

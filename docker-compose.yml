@@ -294,3 +294,29 @@ services:
       - DOCKER_INFLUXDB_INIT_BUCKET=${INFLUX_BUCKET}
       - DOCKER_INFLUXDB_INIT_RETENTION=30d
       - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUX_TOKEN}
+
+  # Zigbee to MQTT (SLZB-06MU per LAN-Socket, Moes ZHT-NV-GA u. a.)
+  zigbee2mqtt:
+    image: ghcr.io/koenkk/zigbee2mqtt:2.14.4
+    container_name: zigbee2mqtt
+    restart: unless-stopped
+    networks:
+      - lares
+    ports:
+      - "8080:8080" # Frontend, nur LAN
+    volumes:
+      # Laufzeitdaten (Netzwerkschlüssel, Geräte, State) – unbedingt sichern
+      - ./data/zigbee2mqtt:/app/data
+    environment:
+      - TZ=Europe/Berlin
+      # Env-Overrides schlagen configuration.yaml (Erststart legt sie in data/ an)
+      - ZIGBEE2MQTT_CONFIG_MQTT_SERVER=mqtt://mosquitto:1883
+      - ZIGBEE2MQTT_CONFIG_SERIAL_PORT=tcp://${SLZB_IP}:6638
+      - ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER=ember
+      - ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED=true
+      - ZIGBEE2MQTT_CONFIG_HOMEASSISTANT_ENABLED=true
+      - ZIGBEE2MQTT_CONFIG_ADVANCED_CHANNEL=25
+    depends_on:
+      - mosquitto
+    profiles:
+      - zigbee
