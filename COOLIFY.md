@@ -75,6 +75,7 @@ MQTT_PASSWORD=your_mqtt_password
 SUNGROW_IP=192.168.178.x
 NOVELAN_IP=192.168.178.x
 VALLOX_IP=192.168.178.x
+SLZB_IP=192.168.178.x
 
 # InfluxDB Configuration
 INFLUX_USERNAME=your_influx_username
