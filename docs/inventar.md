@@ -38,7 +38,7 @@ Dieses Dokument führt alle relevanten Komponenten, Dienste, Ports und Integrati
 | Meross MSS315 (Trockner) | Einzelsteckdose mit Energiemessung | TLS/MQTT lokal + HTTP | WLAN | HA `meross_lan` (Steuerung) + `meross2mqtt` (Metriken) |
 | FRITZ!Smart Energy 250 | Stromsensor (Stromzähler) | DECT-ULE → FritzBox AHA-API | LAN | `fritz2mqtt` |
 | Moes ZHT-NV-GA | Heizkörperthermostat | Zigbee | Zigbee-Mesh via SLZB-06MU (LAN) | `zigbee2mqtt` (ADR-022) |
-| SLZB-06MU | Zigbee-Koordinator (Silabs EFR32, ember) | Zigbee, Socket :6638 | LAN/Ethernet | `zigbee2mqtt` (ADR-022) |
+| SLZB-06MU | Zigbee-Koordinator (Silabs EFR32, ember, Firmware EmberZNet 9.1.2; ältere Stände mit EZSP v12 funktionieren nicht mit zigbee2mqtt 2.x) | Zigbee, Socket :6638 | LAN/Ethernet | `zigbee2mqtt` (ADR-022) |
 | Skoda Enyaq | Elektrofahrzeug | mySkoda Cloud API | Internet | `skoda2mqtt` (ADR-016) |
 | Blink Outdoor 4 (2x) + Sync Module 2 | Kamera-System | Blink Cloud API | WLAN + Internet | Home Assistant Blink-Integration |
 | Amazon Echo Dot (2x), Echo Show (1x) | Sprach-/Audio-Geräte | Alexa API | WLAN + Internet | `alexa_media_player` in HA |
