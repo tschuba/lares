@@ -309,6 +309,8 @@ services:
       - ./data/zigbee2mqtt:/app/data
     environment:
       - TZ=Europe/Berlin
+      # Onboarding-Webseite abschalten (Konfiguration kommt aus den Env-Overrides)
+      - Z2M_ONBOARD_NO_SERVER=true
       # Env-Overrides schlagen configuration.yaml (Erststart legt sie in data/ an)
       - ZIGBEE2MQTT_CONFIG_MQTT_SERVER=mqtt://mosquitto:1883
       - ZIGBEE2MQTT_CONFIG_SERIAL_PORT=tcp://${SLZB_IP}:6638
